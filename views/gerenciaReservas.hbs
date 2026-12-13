@@ -1,0 +1,75 @@
+<h2 class="mb-4">Gerenciamento de Reservas</h2>
+
+{{#if reservas}}
+  <div class="table-responsive">
+    <table class="table table-hover align-middle">
+      <thead>
+        <tr>
+          <th>Data da reserva</th>
+          <th>Participante</th>
+          <th>Espaço</th>
+          <th>Equipamento</th>
+          <th>Data de uso</th>
+          <th>Período</th>
+          <th>Quantidade</th>
+          <th>Status</th>
+          <th>Última atualização</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{#each reservas}}
+          <tr>
+            <td>{{this.data_reserva}}</td>
+            <td>{{this.participante_nome}}</td>
+            <td>{{this.espaco_nome}}</td>
+            <td>{{this.equipamento_nome}}</td>
+            <td>{{this.data_uso}}</td>
+            <td>{{this.periodo}}</td>
+            <td>{{this.quantidade}}</td>
+            <td>{{this.status}}</td>
+            <td>{{this.ultima_atualizacao}}</td>
+            <td>
+              <div class="d-grid gap-1">
+                <a href="/reserva/pendente/{{this.id}}" class="btn btn-warning btn-sm">
+                  <i class="bi bi-hourglass-split"></i> Pendente
+                </a>
+                <a href="/reserva/confirmar/{{this.id}}" class="btn btn-success btn-sm">
+                  <i class="bi bi-check-circle"></i> Confirmar
+                </a>
+                <a href="/reserva/cancelar/{{this.id}}" class="btn btn-danger btn-sm">
+                  <i class="bi bi-x-circle"></i> Cancelar
+                </a>
+              </div>
+            </td>
+          </tr>
+        {{/each}}
+      </tbody>
+    </table>
+  </div>
+{{else}}
+  <p><em>Não há reservas cadastradas.</em></p>
+{{/if}}
+
+<h3 class="mt-4 mb-3">Reservas por Espaço</h3>
+
+<table class="table table-hover">
+  <thead>
+    <tr>
+      <th>Espaço</th>
+      <th>Quantidade de reservas</th>
+    </tr>
+  </thead>
+  <tbody>
+    {{#each reservas_por_espaco}}
+      <tr>
+        <td>{{this.nome}}</td>
+        <td>{{this.quantidade_reservas}}</td>
+      </tr>
+    {{/each}}
+  </tbody>
+</table>
+
+<a href="/" class="btn btn-secondary mt-3">
+  <i class="bi bi-arrow-left"></i> Voltar
+</a>
